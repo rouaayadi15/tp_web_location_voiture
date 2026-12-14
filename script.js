@@ -41,6 +41,7 @@ function calculerPrix() {
     var total = nombreJours * prixJournalier;
 
     prixTotal.value = total + " DT";
+}
  document.getElementById("nom").addEventListener("change", function (event) {
     event.preventDefault();
 
@@ -114,4 +115,3 @@ document.getElementById("reservationForm").addEventListener("submit", function (
 
     message.textContent = "Réservation validée avec succès.";
 });   
-}
