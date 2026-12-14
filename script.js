@@ -16,7 +16,28 @@ function calculerPrix() {
 
     var debut = new Date(dateDebut);
     var fin = new Date(dateFin);
+    // Vérifier si la date est passée
+    const maintenant = new Date();
 
+    const aujourdhui = new Date(
+        maintenant.getFullYear(),
+        maintenant.getMonth(),
+        maintenant.getDate()
+    );
+
+    const dateChoisie = new Date(dateDebut + "T00:00:00");
+
+    if (dateChoisie < aujourdhui) {
+
+        message.className = "text-danger text-center fw-bold";
+
+        message.textContent =
+            "La date de début ne peut pas être passée.";
+
+        prixTotal.value = "";
+
+        return;
+    }
     // Vérifier les dates
     if (fin < debut) {
         message.textContent =
@@ -36,24 +57,20 @@ function calculerPrix() {
     }
 
     // Le value du select contient directement le prix
-    var prixJournalier = Number(voiture);
+    var option = document.getElementById("voiture").selectedOptions[0];
+
+    var prixJournalier = Number(option.dataset.prix || voiture);
 
     var total = nombreJours * prixJournalier;
 
     prixTotal.value = total + " DT";
+    return {
+        nombreJours: nombreJours,
+        prixJournalier: prixJournalier,
+        total: total
+    };
 }
- document.getElementById("nom").addEventListener("change", function (event) {
-    event.preventDefault();
 
-    var nom = document.getElementById("nom").value;
-
-    if (nom.length < 3) {
-        alert("Le nom doit contenir au moins 3 caractères.");
-    } else {
-        alert(nom);
-        console.log(nom);
-    }
-});
 
 document.getElementById("reservationForm").addEventListener("submit", function (event) {
 
@@ -72,6 +89,29 @@ document.getElementById("reservationForm").addEventListener("submit", function (
     message.textContent = "";
 
     // Validation
+    // Vérifier le nom du client
+    if (nom.trim().length < 3) {
+
+        message.className = "text-danger text-center fw-bold";
+
+        message.textContent =
+            "Le nom doit contenir au moins 3 caractères.";
+
+        return;
+    }
+
+    // Vérifier le téléphone tunisien
+    const telephoneRegex = /^[0-9]{8}$/;
+
+    if (!telephoneRegex.test(telephone.trim())) {
+
+        message.className = "text-danger text-center fw-bold";
+
+        message.textContent =
+            "Le numéro de téléphone doit contenir 8 chiffres.";
+
+        return;
+    }
     if (nom === "") {
         message.textContent = "Veuillez saisir votre nom et prénom.";
         return;
@@ -104,14 +144,53 @@ document.getElementById("reservationForm").addEventListener("submit", function (
 
     var debut = new Date(dateDebut);
     var fin = new Date(dateFin);
-
+    
     if (fin < debut) {
         message.textContent =
             "La date de fin doit être supérieure ou égale à la date de début.";
         return;
     }
 
-    calculerPrix();
+    // Calculer le prix
+    const calcul = calculerPrix();
 
-    message.textContent = "Réservation validée avec succès.";
+    if (!calcul) {
+        return;
+    }
+
+    // Conserver le fonctionnement de la première version
+    if (!document.getElementById("prixJournalier")) {
+        message.textContent = "Réservation validée avec succès.";
+        return;
+    }
+
+    // Récupérer le nom du véhicule
+    const nomVoiture =
+        document.getElementById("voiture").selectedOptions[0].text;
+
+    // Récupérer le nom de la catégorie
+    const nomCategorie =
+        document.getElementById("categorie").selectedOptions[0].text;
+
+    // Créer un objet contenant les informations du devis
+    const devis = {
+
+        nom: nom,
+        email: email,
+        telephone: telephone,
+        categorie: nomCategorie,
+        voiture: nomVoiture,
+        dateDebut: dateDebut,
+        dateFin: dateFin,
+        nombreJours: calcul.nombreJours,
+        prixJournalier: calcul.prixJournalier,
+        total: calcul.total
+
+    };
+
+    // Enregistrer les informations
+    sessionStorage.setItem("devis", JSON.stringify(devis));
+
+    // Rediriger vers la page du devis
+    window.location.href = "devis.html";
 });   

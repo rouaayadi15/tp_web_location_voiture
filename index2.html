@@ -14,8 +14,7 @@
         rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
-
-<body>
+<body class="modern">
     <header>
         <h1>Auto Roua</h1>
         <p>Agence de location de voitures</p>
@@ -25,6 +24,7 @@
         <a href="catalogue.html">Catalogue</a>
         <a href="#prix">Prix</a>
         <a href="#reservation">Réservation</a>
+        <a href="contact.html">Contact</a>
     </nav>
     <main class="container">
         <section id="accueil">
@@ -404,76 +404,212 @@
                 width: '100%'
             });
 
-            // Liste des véhicules
-            const voitures = {
+            // Tableau des véhicules
+            let voitures = [];
 
-                citadine: [
-                    { nom: "Renault Clio", prix: 120 },
-                    { nom: "Peugeot 208", prix: 130 }
-                ],
+            // Charger le fichier CSV
+            async function chargerVoitures() {
 
-                berline: [
-                    { nom: "Peugeot 508", prix: 180 },
-                    { nom: "Volkswagen Passat", prix: 200 }
-                ],
+                try {
 
-                commerciale: [
-                    { nom: "Renault Kangoo", prix: 150 }
-                ]
+                    const response = await fetch("data/vehicles.csv");
 
-            };
+                    if (!response.ok) {
+                        throw new Error("Fichier CSV introuvable");
+                    }
+
+                    const texte = await response.text();
+
+                    const lignes = texte.trim().split(/\r?\n/).slice(1);
+
+                    lignes.forEach(function (ligne) {
+
+                        if (ligne.trim() === "") {
+                            return;
+                        }
+
+                        const colonnes = ligne.split(",");
+
+                        const voiture = {
+
+                            id: Number(colonnes[0]),
+                            categorie: colonnes[1].trim().toLowerCase(),
+                            marque: colonnes[2].trim(),
+                            modele: colonnes[3].trim(),
+                            puissance: Number(colonnes[4]),
+                            prix: Number(colonnes[5]),
+                            disponible: colonnes[6].trim() === "true"
+
+                        };
+
+                        // Ajouter uniquement les véhicules disponibles
+                        if (voiture.disponible) {
+                            voitures.push(voiture);
+                        }
+
+                    });
+
+                    console.log("Véhicules disponibles :", voitures.length);
+
+                    $('#categorie').trigger('change');
+
+                } catch (erreur) {
+
+                    console.error(erreur);
+
+                    alert("Erreur lors du chargement des véhicules.");
+
+                }
+            }
 
             // Changement de catégorie
             $('#categorie').on('change', function () {
 
-                let categorie = $(this).val();
+                const categorie = $(this).val();
 
-                // Vider la liste des voitures
                 $('#voiture').empty();
 
-                // Ajouter une option vide
                 $('#voiture').append(new Option("", ""));
 
-                // Ajouter les voitures correspondantes
-                if (voitures[categorie]) {
+                // Filtrer les véhicules
+                const voituresFiltrees = voitures.filter(function (v) {
 
-                    voitures[categorie].forEach(function (v) {
+                    return v.categorie === categorie;
 
-                        $('#voiture').append(
-                            new Option(v.nom, v.prix)
-                        );
+                });
 
-                    });
+                // Remplir la liste des voitures
+                voituresFiltrees.forEach(function (v) {
 
-                }
+                    const nomComplet = v.marque + " " + v.modele;
 
-                // Actualiser Select2
+                    const option = new Option(nomComplet, v.id);
+
+                    option.dataset.prix = v.prix;
+
+                    $('#voiture').append(option);
+
+                });
+
                 $('#voiture').val('').trigger('change');
 
             });
 
-            // Récupérer automatiquement le prix journalier
+            // Afficher le prix journalier
             $('#voiture').on('change', function () {
 
-                let prix = $(this).val();
+                const option = this.selectedOptions[0];
+
+                const prix = option?.dataset.prix;
 
                 if (prix) {
+
                     $('#prixJournalier').val(prix + " DT");
+
                 } else {
+
                     $('#prixJournalier').val("");
+
                 }
 
-                // Réinitialiser le prix total et le message
                 $('#prixTotal').val("");
                 $('#message').text("");
 
             });
 
-            // Initialiser la liste au chargement
-            $('#categorie').trigger('change');
+            // Exécuter le chargement
+            chargerVoitures();
+            // Amélioration 3 : Réservation intelligente
 
-        });
-    </script>
+            const debutLocation = document.getElementById("dateDebut");
+            const finLocation = document.getElementById("dateFin");
+
+            // Récupérer la date actuelle locale
+            function dateActuelle() {
+
+                const date = new Date();
+
+                const annee = date.getFullYear();
+
+                const mois = String(date.getMonth() + 1).padStart(2, "0");
+
+                const jour = String(date.getDate()).padStart(2, "0");
+
+                return `${annee}-${mois}-${jour}`;
+            }
+
+            // Interdire les dates passées
+            debutLocation.min = dateActuelle();
+            finLocation.min = dateActuelle();
+
+            // Calcul automatique
+            function actualiserPrix() {
+
+                const voiture = $('#voiture').val();
+
+                const debut = debutLocation.value;
+                const fin = finLocation.value;
+
+                const message = document.getElementById("message");
+
+                message.textContent = "";
+                $('#prixTotal').val("");
+
+                debutLocation.min = dateActuelle();
+
+                finLocation.min = debut && debut >= dateActuelle()
+                    ? debut
+                    : dateActuelle();
+
+                // Vérifier la date de début
+                if (debut && debut < dateActuelle()) {
+
+                    message.textContent =
+                        "Impossible de sélectionner une date passée.";
+
+                    message.className = "text-danger text-center fw-bold";
+
+                    return;
+                }
+
+                // Vérifier la date de fin
+                if (debut && fin && fin < debut) {
+
+                    message.textContent =
+                        "La date de fin doit être supérieure ou égale à la date de début.";
+
+                    message.className = "text-danger text-center fw-bold";
+
+                    return;
+                }
+
+                // Calculer automatiquement le prix
+                if (voiture && debut && fin) {
+
+                    const calcul = calculerPrix();
+
+                    if (calcul) {
+
+                        message.className =
+                            "text-success text-center fw-bold";
+
+                        message.textContent =
+                            calcul.nombreJours + " jour(s) × " +
+                            calcul.prixJournalier + " DT = " +
+                            calcul.total + " DT";
+                    }
+                }
+            }
+
+            // Détecter les changements
+            $('#voiture').on('change', actualiserPrix);
+
+            $('#dateDebut').on('change', actualiserPrix);
+
+            $('#dateFin').on('change', actualiserPrix);
+
+                    });
+                </script>
 
 </body>
 

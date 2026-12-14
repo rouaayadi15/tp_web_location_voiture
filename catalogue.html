@@ -18,7 +18,7 @@
     <link rel="stylesheet" href="style.css">
 </head>
 
-<body>
+<body class="modern">
 
     <header>
         <h1>Auto Roua</h1>
@@ -30,6 +30,7 @@
         <a href="catalogue.html">Catalogue</a>
         <a href="index2.html#prix">Prix</a>
         <a href="index2.html#reservation">Réservation</a>
+        <a href="contact.html">Contact</a>
     </nav>
 
     <main class="container my-5">
@@ -37,57 +38,103 @@
         <h2 class="text-center mb-4">
             Catalogue des véhicules
         </h2>
+        <!-- Filtres avancés -->
+        <div class="card shadow-sm mb-4">
 
+            <div class="card-body">
+
+                <h4 class="text-primary mb-4">
+                    Filtrer les véhicules
+                </h4>
+
+                <div class="row g-3 align-items-end">
+
+                    <!-- Catégorie -->
+                    <div class="col-md-3">
+
+                        <label for="filtreCategorie" class="form-label">
+                            Catégorie
+                        </label>
+
+                        <select id="filtreCategorie" class="form-select">
+
+                            <option value="">Toutes les catégories</option>
+                            <option value="Citadine">Citadine</option>
+                            <option value="Berline">Berline</option>
+                            <option value="Commerciale">Commerciale</option>
+
+                        </select>
+
+                    </div>
+
+                    <!-- Disponibilité -->
+                    <div class="col-md-3">
+
+                        <label for="filtreDisponibilite" class="form-label">
+                            Disponibilité
+                        </label>
+
+                        <select id="filtreDisponibilite" class="form-select">
+
+                            <option value="">Tous les véhicules</option>
+                            <option value="true">Disponible</option>
+                            <option value="false">Indisponible</option>
+
+                        </select>
+
+                    </div>
+
+                    <!-- Budget -->
+                    <div class="col-md-3">
+
+                        <label for="filtrePrix" class="form-label">
+                            Budget maximal (DT/jour)
+                        </label>
+
+                        <input type="number"
+                            id="filtrePrix"
+                            class="form-control"
+                            min="0"
+                            placeholder="Exemple : 200">
+
+                    </div>
+
+                    <!-- Réinitialisation -->
+                    <div class="col-md-3">
+
+                        <button type="button"
+                                id="resetFiltres"
+                                class="btn btn-primary w-100">
+
+                            Réinitialiser
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
         <table id="tableVehicules"
             class="table table-striped table-bordered table-hover">
 
-                <thead>
-                    <tr>
-                        <th>Catégorie</th>
-                        <th>Véhicule</th>
-                        <th>Puissance</th>
-                        <th>Prix / jour</th>
-                    </tr>
-                </thead>
+            <thead>
+                <tr>
+                    <th>Catégorie</th>
+                    <th>Véhicule</th>
+                    <th>Puissance</th>
+                    <th>Prix / jour</th>
+                    <th>Disponibilité</th>
+                </tr>
+            </thead>
 
-                <tbody>
-                    <tr>
-                        <td>Citadine</td>
-                        <td>Renault Clio</td>
-                        <td data-order="90">90 CV</td>
-                        <td data-order="120">120 DT</td>
-                    </tr>
+            <tbody id="listeVehicules">
 
-                    <tr>
-                        <td>Citadine</td>
-                        <td>Peugeot 208</td>
-                        <td data-order="100">100 CV</td>
-                        <td data-order="130">130 DT</td>
-                    </tr>
+            </tbody>
 
-                    <tr>
-                        <td>Berline</td>
-                        <td>Peugeot 508</td>
-                        <td data-order="130">130 CV</td>
-                        <td data-order="180">180 DT</td>
-                    </tr>
-
-                    <tr>
-                        <td>Berline</td>
-                        <td>Volkswagen Passat</td>
-                        <td data-order="150">150 CV</td>
-                        <td data-order="200">200 DT</td>
-                    </tr>
-
-                    <tr>
-                        <td>Commerciale</td>
-                        <td>Renault Kangoo</td>
-                        <td data-order="95">95 CV</td>
-                        <td data-order="150">150 DT</td>
-                    </tr>
-                </tbody>
-
-            </table>
+        </table>
     </main>
 
     <footer>
@@ -103,35 +150,199 @@
     <!-- DataTables Bootstrap 5 -->
     <script src="https://cdn.datatables.net/2.3.5/js/dataTables.bootstrap5.min.js"></script>
     <script>
-        $(document).ready(function () {
+        async function chargerVehicules() {
 
-            $('#tableVehicules').DataTable({
+            try {
 
-                searching: true,
-                ordering: true,
-                paging: true,
-                pageLength: 3,
-                lengthMenu: [3, 5, 10, 25, 50],
-                order: [],
+                // Charger le fichier CSV
+                const response = await fetch("data/vehicles.csv");
 
-                language: {
-                    search: "Rechercher :",
-                    lengthMenu: "Afficher _MENU_ véhicules",
-                    info: "Affichage de _START_ à _END_ sur _TOTAL_ véhicules",
-                    infoEmpty: "Aucun véhicule disponible",
-                    infoFiltered: "(filtré sur _MAX_ véhicules)",
-                    zeroRecords: "Aucun véhicule trouvé",
-                    paginate: {
-                        first: "Premier",
-                        last: "Dernier",
-                        next: "Suivant",
-                        previous: "Précédent"
-                    }
+                if (!response.ok) {
+                    throw new Error("Fichier CSV introuvable");
                 }
+
+                // Lire le contenu du fichier
+                const texte = await response.text();
+
+                // Séparer les lignes et supprimer l'en-tête
+                const lignes = texte.trim().split(/\r?\n/).slice(1);
+
+                const tbody = document.getElementById("listeVehicules");
+
+                tbody.innerHTML = "";
+
+                // Parcourir les véhicules
+                lignes.forEach(function (ligne) {
+
+                    if (ligne.trim() === "") {
+                        return;
+                    }
+
+                    const colonnes = ligne.split(",");
+
+                    const categorie = colonnes[1];
+                    const marque = colonnes[2];
+                    const modele = colonnes[3];
+                    const puissance = Number(colonnes[4]);
+                    const prix = Number(colonnes[5]);
+                    const disponible = colonnes[6].trim() === "true";
+
+                    // Créer une nouvelle ligne
+                    const tr = document.createElement("tr");
+                    // Informations utilisées pour les filtres
+                    tr.dataset.categorie = categorie.trim();
+                    tr.dataset.prix = prix;
+                    tr.dataset.disponible = disponible;
+                    // Catégorie
+                    tr.insertCell().textContent = categorie;
+
+                    // Véhicule
+                    tr.insertCell().textContent = marque + " " + modele;
+
+                    // Puissance
+                    const tdPuissance = tr.insertCell();
+                    tdPuissance.textContent = puissance + " CV";
+                    tdPuissance.dataset.order = puissance;
+
+                    // Prix journalier
+                    const tdPrix = tr.insertCell();
+                    tdPrix.textContent = prix + " DT";
+                    tdPrix.dataset.order = prix;
+
+                    // Disponibilité
+                    const tdDisponibilite = tr.insertCell();
+
+                    const badge = document.createElement("span");
+
+                    if (disponible) {
+                        badge.className = "badge bg-success";
+                        badge.textContent = "Disponible";
+                    } else {
+                        badge.className = "badge bg-danger";
+                        badge.textContent = "Indisponible";
+                    }
+
+                    tdDisponibilite.appendChild(badge);
+
+                    // Ajouter la ligne au tableau
+                    tbody.appendChild(tr);
+
+                });
+
+                // Initialiser DataTables
+                const table = $('#tableVehicules').DataTable({
+
+                    searching: true,
+                    ordering: true,
+                    paging: true,
+                    pageLength: 10,
+                    lengthMenu: [5, 10, 25, 50],
+                    order: [],
+
+                    language: {
+                        search: "Rechercher :",
+                        lengthMenu: "Afficher _MENU_ véhicules",
+                        info: "Affichage de _START_ à _END_ sur _TOTAL_ véhicules",
+                        infoEmpty: "Aucun véhicule disponible",
+                        infoFiltered: "(filtré sur _MAX_ véhicules)",
+                        zeroRecords: "Aucun véhicule trouvé",
+                        paginate: {
+                            first: "Premier",
+                            last: "Dernier",
+                            next: "Suivant",
+                            previous: "Précédent"
+                        }
+                    }
+
+                });
+            // Récupération des filtres
+            const filtreCategorie =
+                document.getElementById("filtreCategorie");
+
+            const filtreDisponibilite =
+                document.getElementById("filtreDisponibilite");
+
+            const filtrePrix =
+                document.getElementById("filtrePrix");
+
+            const resetFiltres =
+                document.getElementById("resetFiltres");
+
+            // Filtrage personnalisé
+            table.search.fixed("filtresAvances", function (search, data, index) {
+
+                const ligne = table.row(index).node();
+
+                const categorie = ligne.dataset.categorie;
+                const prix = Number(ligne.dataset.prix);
+                const disponible = ligne.dataset.disponible;
+
+                const categorieChoisie = filtreCategorie.value;
+
+                const disponibiliteChoisie =
+                    filtreDisponibilite.value;
+
+                const prixMax = filtrePrix.value;
+
+                // Vérification de la catégorie
+                const conditionCategorie =
+                    categorieChoisie === "" ||
+                    categorie === categorieChoisie;
+
+                // Vérification de la disponibilité
+                const conditionDisponibilite =
+                    disponibiliteChoisie === "" ||
+                    disponible === disponibiliteChoisie;
+
+                // Vérification du budget
+                const conditionPrix =
+                    prixMax === "" ||
+                    prix <= Number(prixMax);
+
+                // Toutes les conditions doivent être respectées
+                return conditionCategorie &&
+                    conditionDisponibilite &&
+                    conditionPrix;
 
             });
 
-        });
+            // Actualisation automatique
+            filtreCategorie.addEventListener("change", function () {
+                table.draw();
+            });
+
+            filtreDisponibilite.addEventListener("change", function () {
+                table.draw();
+            });
+
+            filtrePrix.addEventListener("input", function () {
+                table.draw();
+            });
+
+            // Réinitialisation des filtres
+            resetFiltres.addEventListener("click", function () {
+
+                filtreCategorie.value = "";
+                filtreDisponibilite.value = "";
+                filtrePrix.value = "";
+
+                table.search("");
+                table.columns().search("");
+                table.draw();
+
+            });
+            } catch (erreur) {
+
+                console.error("Erreur :", erreur);
+
+                alert("Erreur lors du chargement du catalogue.");
+
+            }
+        }
+
+        // Exécuter la fonction
+        chargerVehicules();
+
     </script>
 </body>
 

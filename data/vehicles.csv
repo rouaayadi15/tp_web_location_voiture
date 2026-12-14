@@ -1,0 +1,51 @@
+id,category,brand,model,power,pricePerDay,available
+1,Citadine,Renault,Clio,90,120,true
+2,Citadine,Peugeot,208,100,130,true
+3,Berline,Peugeot,508,130,180,true
+4,Berline,Volkswagen,Passat,150,200,true
+5,Commerciale,Renault,Kangoo,95,150,true
+6,Citadine,Hyundai,i10,67,90,true
+7,Citadine,Hyundai,i20,84,110,false
+8,Citadine,Kia,Picanto,67,95,true
+9,Citadine,Kia,Rio,84,115,true
+10,Citadine,Toyota,Yaris,116,145,true
+11,Citadine,Fiat,500,70,115,false
+12,Citadine,Fiat,Panda,70,95,true
+13,Citadine,Volkswagen,Polo,95,135,true
+14,Citadine,Opel,Corsa,100,125,true
+15,Citadine,Citroën,C3,83,110,true
+16,Citadine,Dacia,Sandero,90,105,false
+17,Citadine,Seat,Ibiza,95,125,true
+18,Citadine,Skoda,Fabia,95,120,true
+19,Citadine,Suzuki,Swift,83,115,true
+20,Citadine,Nissan,Micra,92,110,true
+21,Citadine,Ford,Fiesta,100,125,false
+22,Citadine,Mazda,2,90,120,true
+23,Citadine,Renault,Twingo,65,90,true
+24,Berline,Toyota,Corolla,140,185,true
+25,Berline,Hyundai,Elantra,123,165,true
+26,Berline,Kia,Cerato,128,170,false
+27,Berline,Skoda,Octavia,150,190,true
+28,Berline,Skoda,Superb,190,220,true
+29,Berline,BMW,320i,184,290,true
+30,Berline,Mercedes-Benz,C 200,204,320,false
+31,Berline,Audi,A4,150,260,true
+32,Berline,Audi,A6,204,340,true
+33,Berline,Renault,Talisman,160,195,true
+34,Berline,Ford,Mondeo,150,180,false
+35,Berline,Mazda,6,165,210,true
+36,Berline,Honda,Civic,182,225,true
+37,Berline,Volkswagen,Jetta,150,175,true
+38,Berline,Dacia,Logan,90,125,true
+39,Commerciale,Peugeot,Partner,100,155,true
+40,Commerciale,Citroën,Berlingo Van,100,155,false
+41,Commerciale,Fiat,Doblo Cargo,105,160,true
+42,Commerciale,Volkswagen,Caddy Cargo,102,170,true
+43,Commerciale,Ford,Transit Connect,100,165,true
+44,Commerciale,Renault,Trafic,130,210,false
+45,Commerciale,Renault,Master,150,245,true
+46,Commerciale,Peugeot,Expert,120,205,true
+47,Commerciale,Peugeot,Boxer,140,235,true
+48,Commerciale,Fiat,Ducato,140,230,false
+49,Commerciale,Mercedes-Benz,Sprinter,170,280,true
+50,Commerciale,Opel,Vivaro,120,200,true

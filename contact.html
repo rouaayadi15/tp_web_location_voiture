@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Auto Roua - Contact</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- CSS personnel -->
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body class="modern">
+
+    <!-- En-tête -->
+    <header>
+        <h1>Auto Roua</h1>
+        <p>Agence de location de voitures</p>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="index2.html#accueil">Accueil</a>
+        <a href="catalogue.html">Catalogue</a>
+        <a href="index2.html#prix">Prix</a>
+        <a href="index2.html#reservation">Réservation</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+
+    <!-- Contenu principal -->
+    <main class="container my-5">
+
+        <div class="card shadow-sm mx-auto"
+             style="max-width: 800px;">
+
+            <div class="card-header bg-primary text-white">
+
+                <h2 class="text-center mb-0">
+                    Contactez-nous
+                </h2>
+
+            </div>
+
+            <div class="card-body p-4">
+
+                <p class="text-center text-muted">
+                    Une question ou une demande d'information ?
+                    Remplissez notre formulaire de contact.
+                </p>
+
+                <!-- Formulaire de contact -->
+                <form id="contactForm"
+                      class="row g-3"
+                      style="max-width: none;"
+                      novalidate>
+
+                    <!-- Nom -->
+                    <div class="col-md-6">
+
+                        <label for="nom" class="form-label">
+                            Nom et prénom
+                        </label>
+
+                        <input type="text"
+                               id="nom"
+                               class="form-control"
+                               placeholder="Votre nom et prénom"
+                               required>
+
+                    </div>
+
+                    <!-- Email -->
+                    <div class="col-md-6">
+
+                        <label for="email" class="form-label">
+                            Email
+                        </label>
+
+                        <input type="email"
+                               id="email"
+                               class="form-control"
+                               placeholder="exemple@gmail.com"
+                               required>
+
+                    </div>
+
+                    <!-- Téléphone -->
+                    <div class="col-md-6">
+
+                        <label for="telephone" class="form-label">
+                            Téléphone
+                        </label>
+
+                        <input type="tel"
+                               id="telephone"
+                               class="form-control"
+                               placeholder="Votre numéro de téléphone"
+                               required>
+
+                    </div>
+
+                    <!-- Sujet -->
+                    <div class="col-md-6">
+
+                        <label for="sujet" class="form-label">
+                            Sujet
+                        </label>
+
+                        <select id="sujet"
+                                class="form-select"
+                                required>
+
+                            <option value="">
+                                -- Sélectionner un sujet --
+                            </option>
+
+                            <option value="information">
+                                Demande d'information
+                            </option>
+
+                            <option value="reservation">
+                                Réservation
+                            </option>
+
+                            <option value="reclamation">
+                                Réclamation
+                            </option>
+
+                            <option value="autre">
+                                Autre
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <!-- Message -->
+                    <div class="col-12">
+
+                        <label for="message" class="form-label">
+                            Message
+                        </label>
+
+                        <textarea id="message"
+                                  class="form-control"
+                                  rows="5"
+                                  placeholder="Écrivez votre message ici..."
+                                  required></textarea>
+
+                    </div>
+
+                    <!-- Bouton -->
+                    <div class="col-12 text-center">
+
+                        <button type="submit"
+                                class="btn btn-primary px-5">
+                            Envoyer
+                        </button>
+
+                    </div>
+
+                    <!-- Résultat de validation -->
+                    <div id="resultat"
+                         class="col-12 text-center"
+                         role="status">
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Pied de page -->
+    <footer>
+        <p>© 2026 Auto Roua - Agence de location de voitures</p>
+    </footer>
+
+    <!-- Validation JavaScript -->
+    <script>
+
+        document.getElementById("contactForm")
+        .addEventListener("submit", function (event) {
+
+            event.preventDefault();
+
+            // Récupération des données
+            const nom = document.getElementById("nom").value.trim();
+
+            const email = document.getElementById("email").value.trim();
+
+            const telephone =
+                document.getElementById("telephone").value.trim();
+
+            const sujet = document.getElementById("sujet").value;
+
+            const message =
+                document.getElementById("message").value.trim();
+
+            const resultat = document.getElementById("resultat");
+
+            // Initialisation du message d'erreur
+            resultat.className = "alert alert-danger mt-3";
+            resultat.textContent = "";
+
+            // Validation du nom
+            if (nom.length < 3) {
+
+                resultat.textContent =
+                    "Le nom doit contenir au moins 3 caractères.";
+
+                return;
+            }
+
+            // Validation de l'email
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            if (!emailRegex.test(email)) {
+
+                resultat.textContent =
+                    "Veuillez saisir une adresse email valide.";
+
+                return;
+            }
+
+            // Validation du téléphone tunisien
+            const telephoneRegex = /^[0-9]{8}$/;
+
+            if (!telephoneRegex.test(telephone)) {
+
+                resultat.textContent =
+                    "Le téléphone doit contenir exactement 8 chiffres.";
+
+                return;
+            }
+
+            // Validation du sujet
+            if (sujet === "") {
+
+                resultat.textContent =
+                    "Veuillez sélectionner un sujet.";
+
+                return;
+            }
+
+            // Validation du message
+            if (message.length < 10) {
+
+                resultat.textContent =
+                    "Le message doit contenir au moins 10 caractères.";
+
+                return;
+            }
+
+            // Confirmation
+            resultat.className = "alert alert-success mt-3";
+
+            resultat.textContent =
+                "Votre message a été validé avec succès.";
+
+            // Réinitialisation du formulaire
+            document.getElementById("contactForm").reset();
+
+        });
+
+    </script>
+
+</body>
+
+</html>

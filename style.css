@@ -93,3 +93,354 @@ footer {
     padding: 20px;
     background-color: #eeeeee;
 }
+/* =====================================
+   AMÉLIORATION 1 : DESIGN MODERNE
+===================================== */
+
+@media screen {
+
+    /* Style général */
+    body.modern {
+        background-color: #f4f7fb;
+        color: #172b4d;
+        font-family: "Segoe UI", Arial, sans-serif;
+        margin: 0;
+    }
+
+    /* En-tête */
+    .modern > header {
+        background: linear-gradient(135deg, #0f172a, #16408a);
+        color: white;
+        padding: 35px 20px;
+        text-align: center;
+    }
+
+    .modern > header h1 {
+        font-size: 42px;
+        font-weight: 800;
+        letter-spacing: 2px;
+        margin-bottom: 8px;
+    }
+
+    .modern > header p {
+        color: #dbeafe;
+        font-size: 18px;
+        margin: 0;
+    }
+
+    /* Barre de navigation */
+    body.modern > nav {
+        background-color: #0f172a;
+        padding: 18px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        position: sticky;
+        top: 0;
+        z-index: 1020;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    }
+
+    body.modern > nav a {
+        color: white;
+        font-size: 16px;
+        font-weight: 500;
+        text-decoration: none;
+        padding: 10px 16px;
+        margin: 0;
+        border-radius: 8px;
+        transition: background-color 0.3s, color 0.3s;
+    }
+
+    body.modern > nav a:hover,
+    body.modern > nav a:focus-visible {
+        background-color: #2563eb;
+        color: white;
+    }
+
+    /* Sections */
+    .modern section {
+        padding: 40px 0;
+        scroll-margin-top: 100px;
+    }
+
+    .modern section > h2,
+    .modern main > h2 {
+        color: #0f172a;
+        font-weight: 700;
+        text-align: center;
+        margin-bottom: 25px;
+    }
+
+    /* Accueil */
+    .modern #accueil > p {
+        text-align: center;
+        font-size: 18px;
+        color: #475569;
+        margin-bottom: 30px;
+    }
+
+    /* Carousel */
+    .modern #carouselVoitures {
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(15, 23, 42, 0.18);
+    }
+
+    .modern .carousel-caption {
+        background-color: rgba(15, 23, 42, 0.75);
+        border-radius: 12px;
+        padding: 15px;
+    }
+
+    .modern .carousel-caption h3 {
+        font-weight: 700;
+    }
+
+    .modern .carousel-caption p {
+        margin-bottom: 0;
+    }
+
+    /* Cartes */
+    .modern .card {
+        border: none;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 5px 18px rgba(15, 23, 42, 0.10);
+    }
+
+    .modern #categories .card {
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .modern #categories .card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 15px 30px rgba(15, 23, 42, 0.18);
+    }
+
+    .modern .card-body {
+        padding: 24px;
+    }
+
+    .modern .card-title {
+        color: #16408a;
+        font-weight: 700;
+    }
+
+    .modern .card-text {
+        color: #475569;
+        line-height: 1.7;
+    }
+
+    /* Formulaires */
+    .modern .form-label {
+        font-weight: 600;
+        color: #1e293b;
+    }
+
+    .modern .form-control,
+    .modern .form-select {
+        border-radius: 8px;
+        padding: 12px;
+        border: 1px solid #cbd5e1;
+    }
+
+    .modern .form-control:focus,
+    .modern .form-select:focus {
+        border-color: #2563eb;
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+
+    /* Select2 */
+    .modern .select2-container .select2-selection--single {
+        height: 50px;
+        border-radius: 8px;
+        border: 1px solid #cbd5e1;
+    }
+
+    .modern .select2-container--default
+    .select2-selection--single
+    .select2-selection__rendered {
+        line-height: 48px;
+        padding-left: 12px;
+    }
+
+    .modern .select2-container--default
+    .select2-selection--single
+    .select2-selection__arrow {
+        height: 48px;
+    }
+
+    /* Boutons */
+    .modern .btn {
+        border-radius: 8px;
+        padding: 11px 22px;
+        font-weight: 600;
+        transition: transform 0.2s;
+    }
+
+    .modern .btn:hover {
+        transform: translateY(-2px);
+    }
+
+    .modern .btn-primary {
+        background-color: #2563eb;
+        border-color: #2563eb;
+    }
+
+    .modern .btn-primary:hover {
+        background-color: #1d4ed8;
+    }
+
+    /* Catalogue */
+    .modern #tableVehicules thead th {
+        background-color: #16408a;
+        color: white;
+        padding: 16px;
+    }
+
+    .modern #tableVehicules tbody td {
+        padding: 14px;
+        vertical-align: middle;
+    }
+
+    .modern .badge {
+        padding: 8px 12px;
+        border-radius: 20px;
+    }
+
+    /* Section Prix */
+    .modern #prix {
+        background-color: white;
+        border-radius: 16px;
+        text-align: center;
+        padding: 30px;
+        box-shadow: 0 5px 18px rgba(15, 23, 42, 0.08);
+    }
+
+    /* Pied de page */
+    .modern > footer {
+        background-color: #0f172a;
+        color: #dbeafe;
+        padding: 25px;
+        margin-top: 50px;
+        text-align: center;
+    }
+
+    .modern > footer p {
+        margin: 0;
+    }
+
+}
+
+/* Adaptation aux téléphones */
+
+@media screen and (max-width: 768px) {
+
+    .modern > header h1 {
+        font-size: 30px;
+    }
+
+    body.modern > nav {
+        gap: 5px;
+        padding: 10px;
+        position: static;
+    }
+
+    body.modern > nav a {
+        font-size: 14px;
+        padding: 8px;
+    }
+
+    .modern .carousel-item img {
+        height: 250px !important;
+    }
+
+    .modern .carousel-caption {
+        padding: 8px;
+    }
+
+    .modern .carousel-caption h3 {
+        font-size: 18px;
+    }
+
+    .modern .carousel-caption p {
+        font-size: 13px;
+    }
+
+    .modern .btn {
+        margin-bottom: 10px;
+    }
+
+    .modern .card-body {
+        padding: 15px;
+    }
+
+    .modern .dt-container {
+        overflow-x: auto;
+    }
+
+}
+/* Impression du devis */
+
+@media print {
+
+    body {
+        background: white;
+        color: black;
+        font-family: Arial, sans-serif;
+    }
+
+    header,
+    nav,
+    footer,
+    #actions {
+        display: none !important;
+    }
+
+    main.container {
+        width: 100%;
+        max-width: 100%;
+        margin: 0 !important;
+        padding: 0;
+    }
+
+    #devis {
+        width: 100%;
+        max-width: 100% !important;
+        border: none;
+        box-shadow: none !important;
+        break-inside: avoid;
+    }
+
+    #devis .card-header {
+        background: white !important;
+        color: black !important;
+        text-align: center;
+        border-bottom: 2px solid black;
+    }
+
+    #devis .text-primary {
+        color: black !important;
+    }
+
+    #devis table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    #devis th,
+    #devis td {
+        border: 1px solid black;
+        padding: 8px;
+    }
+
+    #devis .alert-success {
+        background: white !important;
+        color: black !important;
+        border: 2px solid black;
+    }
+
+}
