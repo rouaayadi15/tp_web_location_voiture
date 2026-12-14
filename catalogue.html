@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Auto Roua - Catalogue</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- DataTables CSS -->
+    <link href="https://cdn.datatables.net/2.3.5/css/dataTables.bootstrap5.min.css"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Auto Roua</h1>
+        <p>Agence de location de voitures</p>
+    </header>
+
+    <nav>
+        <a href="index2.html#accueil">Accueil</a>
+        <a href="catalogue.html">Catalogue</a>
+        <a href="index2.html#prix">Prix</a>
+        <a href="index2.html#reservation">Réservation</a>
+    </nav>
+
+    <main class="container my-5">
+
+        <h2 class="text-center mb-4">
+            Catalogue des véhicules
+        </h2>
+
+        <table id="tableVehicules"
+            class="table table-striped table-bordered table-hover">
+
+                <thead>
+                    <tr>
+                        <th>Catégorie</th>
+                        <th>Véhicule</th>
+                        <th>Puissance</th>
+                        <th>Prix / jour</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>Citadine</td>
+                        <td>Renault Clio</td>
+                        <td data-order="90">90 CV</td>
+                        <td data-order="120">120 DT</td>
+                    </tr>
+
+                    <tr>
+                        <td>Citadine</td>
+                        <td>Peugeot 208</td>
+                        <td data-order="100">100 CV</td>
+                        <td data-order="130">130 DT</td>
+                    </tr>
+
+                    <tr>
+                        <td>Berline</td>
+                        <td>Peugeot 508</td>
+                        <td data-order="130">130 CV</td>
+                        <td data-order="180">180 DT</td>
+                    </tr>
+
+                    <tr>
+                        <td>Berline</td>
+                        <td>Volkswagen Passat</td>
+                        <td data-order="150">150 CV</td>
+                        <td data-order="200">200 DT</td>
+                    </tr>
+
+                    <tr>
+                        <td>Commerciale</td>
+                        <td>Renault Kangoo</td>
+                        <td data-order="95">95 CV</td>
+                        <td data-order="150">150 DT</td>
+                    </tr>
+                </tbody>
+
+            </table>
+    </main>
+
+    <footer>
+        <p>© 2026 Auto Roua - Agence de location de voitures</p>
+    </footer>
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <!-- DataTables -->
+    <script src="https://cdn.datatables.net/2.3.5/js/dataTables.min.js"></script>
+
+    <!-- DataTables Bootstrap 5 -->
+    <script src="https://cdn.datatables.net/2.3.5/js/dataTables.bootstrap5.min.js"></script>
+    <script>
+        $(document).ready(function () {
+
+            $('#tableVehicules').DataTable({
+
+                searching: true,
+                ordering: true,
+                paging: true,
+                pageLength: 3,
+                lengthMenu: [3, 5, 10, 25, 50],
+                order: [],
+
+                language: {
+                    search: "Rechercher :",
+                    lengthMenu: "Afficher _MENU_ véhicules",
+                    info: "Affichage de _START_ à _END_ sur _TOTAL_ véhicules",
+                    infoEmpty: "Aucun véhicule disponible",
+                    infoFiltered: "(filtré sur _MAX_ véhicules)",
+                    zeroRecords: "Aucun véhicule trouvé",
+                    paginate: {
+                        first: "Premier",
+                        last: "Dernier",
+                        next: "Suivant",
+                        previous: "Précédent"
+                    }
+                }
+
+            });
+
+        });
+    </script>
+</body>
+
+</html>

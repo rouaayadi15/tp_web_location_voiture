@@ -10,6 +10,8 @@
           rel="stylesheet"
           integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX"
           crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.0.13/dist/css/select2.min.css"
+        rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -20,7 +22,7 @@
     </header>
     <nav>
         <a href="#accueil">Accueil</a>
-        <a href="#catalogue">Catalogue</a>
+        <a href="catalogue.html">Catalogue</a>
         <a href="#prix">Prix</a>
         <a href="#reservation">Réservation</a>
     </nav>
@@ -205,63 +207,6 @@
             </div>
 
         </section>
-        <section id="catalogue">
-
-            <h2>Catalogue des véhicules</h2>
-
-            <table>
-
-                <thead>
-                    <tr>
-                        <th>Catégorie</th>
-                        <th>Véhicule</th>
-                        <th>Puissance</th>
-                        <th>Prix / jour</th>
-                    </tr>
-                </thead>
-
-                <tbody>
-
-                    <tr>
-                        <td>Citadine</td>
-                        <td>Renault Clio</td>
-                        <td>90 CV</td>
-                        <td>120 DT</td>
-                    </tr>
-
-                    <tr>
-                        <td>Citadine</td>
-                        <td>Peugeot 208</td>
-                        <td>100 CV</td>
-                        <td>130 DT</td>
-                    </tr>
-
-                    <tr>
-                        <td>Berline</td>
-                        <td>Peugeot 508</td>
-                        <td>130 CV</td>
-                        <td>180 DT</td>
-                    </tr>
-
-                    <tr>
-                        <td>Berline</td>
-                        <td>Volkswagen Passat</td>
-                        <td>150 CV</td>
-                        <td>200 DT</td>
-                    </tr>
-
-                    <tr>
-                        <td>Commerciale</td>
-                        <td>Renault Kangoo</td>
-                        <td>95 CV</td>
-                        <td>150 DT</td>
-                    </tr>
-
-                </tbody>
-
-            </table>
-
-        </section>
         <section id="prix">
 
             <h2>Prix</h2>
@@ -332,7 +277,7 @@
                             </label>
 
                             <select id="categorie" class="form-select">
-                                <option value="">-- Sélectionner --</option>
+                                <option value=""></option>
                                 <option value="citadine">Citadine</option>
                                 <option value="berline">Berline</option>
                                 <option value="commerciale">Commerciale</option>
@@ -346,15 +291,23 @@
                             </label>
 
                             <select id="voiture" class="form-select">
-                                <option value="">-- Sélectionner --</option>
-                                <option value="120">Renault Clio</option>
-                                <option value="130">Peugeot 208</option>
-                                <option value="180">Peugeot 508</option>
-                                <option value="200">Volkswagen Passat</option>
-                                <option value="150">Renault Kangoo</option>
+                                <option value=""></option>
                             </select>
                         </div>
+                        <!-- Prix journalier -->
+                        <div class="col-12">
 
+                            <label for="prixJournalier" class="form-label">
+                                Prix journalier
+                            </label>
+
+                            <input type="text"
+                                id="prixJournalier"
+                                class="form-control bg-light fw-bold"
+                                placeholder="0 DT"
+                                readonly>
+
+                        </div>
                         <!-- Date de début -->
                         <div class="col-md-6">
                             <label for="dateDebut" class="form-label">
@@ -430,8 +383,97 @@
     </footer>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
             integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu"
-            crossorigin="anonymous"></script>
+            crossorigin="anonymous">
+    </script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.0.13/dist/js/select2.min.js"></script>
     <script src="script.js"></script>
+    <script>
+        $(document).ready(function () {
+
+            // Initialisation Select2
+            $('#categorie').select2({
+                placeholder: "Sélectionner une catégorie",
+                allowClear: true,
+                width: '100%'
+            });
+
+            $('#voiture').select2({
+                placeholder: "Sélectionner une voiture",
+                allowClear: true,
+                width: '100%'
+            });
+
+            // Liste des véhicules
+            const voitures = {
+
+                citadine: [
+                    { nom: "Renault Clio", prix: 120 },
+                    { nom: "Peugeot 208", prix: 130 }
+                ],
+
+                berline: [
+                    { nom: "Peugeot 508", prix: 180 },
+                    { nom: "Volkswagen Passat", prix: 200 }
+                ],
+
+                commerciale: [
+                    { nom: "Renault Kangoo", prix: 150 }
+                ]
+
+            };
+
+            // Changement de catégorie
+            $('#categorie').on('change', function () {
+
+                let categorie = $(this).val();
+
+                // Vider la liste des voitures
+                $('#voiture').empty();
+
+                // Ajouter une option vide
+                $('#voiture').append(new Option("", ""));
+
+                // Ajouter les voitures correspondantes
+                if (voitures[categorie]) {
+
+                    voitures[categorie].forEach(function (v) {
+
+                        $('#voiture').append(
+                            new Option(v.nom, v.prix)
+                        );
+
+                    });
+
+                }
+
+                // Actualiser Select2
+                $('#voiture').val('').trigger('change');
+
+            });
+
+            // Récupérer automatiquement le prix journalier
+            $('#voiture').on('change', function () {
+
+                let prix = $(this).val();
+
+                if (prix) {
+                    $('#prixJournalier').val(prix + " DT");
+                } else {
+                    $('#prixJournalier').val("");
+                }
+
+                // Réinitialiser le prix total et le message
+                $('#prixTotal').val("");
+                $('#message').text("");
+
+            });
+
+            // Initialiser la liste au chargement
+            $('#categorie').trigger('change');
+
+        });
+    </script>
 
 </body>
 
